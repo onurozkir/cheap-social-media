@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Domain", "SocialMedia.Domain\SocialMedia.Domain.csproj", "{6A56821C-B858-4438-BDC6-0D324F189AE7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Infrastructure", "SocialMedia.Infrastructure\SocialMedia.Infrastructure.csproj", "{FFCE7BEE-2F35-4690-991C-926C691A76FA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Worker", "SocialMedia.Worker\SocialMedia.Worker.csproj", "{102589A4-2255-46F3-A04D-778B27DE3005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Timeline", "SocialMedia.Timeline\SocialMedia.Timeline.csproj", "{0BAFF438-BD85-48D9-B3BB-406419B60609}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialMedia.Api", "SocialMedia.Api\SocialMedia.Api.csproj", "{9A06A6B0-4351-43C3-8FE0-7CFA9C1D700F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6A56821C-B858-4438-BDC6-0D324F189AE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A56821C-B858-4438-BDC6-0D324F189AE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A56821C-B858-4438-BDC6-0D324F189AE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A56821C-B858-4438-BDC6-0D324F189AE7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFCE7BEE-2F35-4690-991C-926C691A76FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFCE7BEE-2F35-4690-991C-926C691A76FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFCE7BEE-2F35-4690-991C-926C691A76FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFCE7BEE-2F35-4690-991C-926C691A76FA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{102589A4-2255-46F3-A04D-778B27DE3005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{102589A4-2255-46F3-A04D-778B27DE3005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{102589A4-2255-46F3-A04D-778B27DE3005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{102589A4-2255-46F3-A04D-778B27DE3005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BAFF438-BD85-48D9-B3BB-406419B60609}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BAFF438-BD85-48D9-B3BB-406419B60609}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BAFF438-BD85-48D9-B3BB-406419B60609}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BAFF438-BD85-48D9-B3BB-406419B60609}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A06A6B0-4351-43C3-8FE0-7CFA9C1D700F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A06A6B0-4351-43C3-8FE0-7CFA9C1D700F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A06A6B0-4351-43C3-8FE0-7CFA9C1D700F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A06A6B0-4351-43C3-8FE0-7CFA9C1D700F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

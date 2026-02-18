@@ -1,0 +1,37 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: timeline-api-deployment
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: timeline-api
+  template:
+    metadata:
+      labels:
+        app: timeline-api
+    spec:
+      containers:
+      - name: timeline-api
+        image: timeline-api:latest # Docker build işleminden sonra oluşan imaj adı
+        ports:
+        - containerPort: 8080
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: timeline-api-service
+spec:
+  selector:
+    app: timeline-api
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: NodePort # Minikube için NodePort veya LoadBalancer kullanılabilir

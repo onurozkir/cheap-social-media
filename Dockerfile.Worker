@@ -1,0 +1,21 @@
+FROM mcr.microsoft.com/dotnet/runtime:9.0 AS base
+WORKDIR /app
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY ["SocialMedia.sln", "."]
+COPY ["SocialMedia.Worker/SocialMedia.Worker.csproj", "SocialMedia.Worker/"]
+COPY ["SocialMedia.Domain/SocialMedia.Domain.csproj", "SocialMedia.Domain/"]
+COPY ["SocialMedia.Infrastructure/SocialMedia.Infrastructure.csproj", "SocialMedia.Infrastructure/"]
+RUN dotnet restore "SocialMedia.Worker/SocialMedia.Worker.csproj"
+COPY . .
+WORKDIR "/src/SocialMedia.Worker"
+RUN dotnet build "SocialMedia.Worker.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "SocialMedia.Worker.csproj" -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "SocialMedia.Worker.dll"]

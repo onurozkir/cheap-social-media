@@ -1,0 +1,27 @@
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+WORKDIR /app
+EXPOSE 8080
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY ["SocialMedia.sln", "."]
+COPY ["SocialMedia.Api/SocialMedia.Api.csproj", "SocialMedia.Api/"]
+COPY ["SocialMedia.Domain/SocialMedia.Domain.csproj", "SocialMedia.Domain/"]
+COPY ["SocialMedia.Infrastructure/SocialMedia.Infrastructure.csproj", "SocialMedia.Infrastructure/"]
+RUN dotnet restore "SocialMedia.Api/SocialMedia.Api.csproj"
+COPY . .
+
+# Build API
+WORKDIR "/src/SocialMedia.Api"
+RUN dotnet build "SocialMedia.Api.csproj" -c Release -o /app/build
+
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+WORKDIR "/src/SocialMedia.Api"
+RUN dotnet publish "SocialMedia.Api.csproj" -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "SocialMedia.Api.dll"]

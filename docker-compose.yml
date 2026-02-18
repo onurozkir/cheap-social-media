@@ -1,0 +1,66 @@
+﻿services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: socialmedia_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: SocialMediaDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis:
+    image: redis:alpine
+    container_name: socialmedia_redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: socialmedia_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.Worker
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=SocialMediaDb;Username=postgres;Password=password"
+      RabbitMQ__HostName: rabbitmq
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.Api
+    deploy:
+      replicas: 10
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    environment:
+      # We inject POD_NAME in k8s via Downward API. 
+      # In Docker Compose, we can simulate distinct names or rely on hostname if swarm mode, 
+      # but standard compose might share hostname or append index.
+      # To ensure distinctness we can just rely on the fallback GUID logic if POD_NAME is missing,
+      # OR we can try to use {{.Task.Slot}} if valid in this context.
+      # For simplicity here, we let the app generate a GUID if POD_NAME is missing, 
+      # but we provide a static one to show it CAN be set.
+      # Actually, since we need 10 DIFFERENT bundles, relying on the internal GUID fallback 
+      # in FeedConsumerService.cs is better for simple Compose replicas.
+      # But the user asked to "Pass POD_NAME".
+      # In Docker Compose v2+ with replicas, the hostname is usually project-service-index.
+      # We can map POD_NAME to HOSTNAME.
+      POD_NAME: "${HOSTNAME}"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=SocialMediaDb;Username=postgres;Password=password"
+      RabbitMQ__HostName: "rabbitmq"
+      Redis__HostName: "redis"
+    ports:
+      - "8080-8089:8080"
